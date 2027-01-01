@@ -10,6 +10,7 @@ import com.super_bits.modulosSB.SBCore.modulos.Controller.anotacoes.InfoTipoAcao
 import com.super_bits.modulosSB.SBCore.modulos.Controller.anotacoes.InfoTipoAcaoGestaoEntidade;
 import br.org.carameloCode.erp.modulo.agenda.entidadesJPA.disponibilidade.DisponibilidadeAtdmtPublico;
 import br.org.carameloCode.erp.modulo.agenda.entidadesJPA.reserva.ReservaHorario;
+import br.org.carameloCode.erp.modulo.agenda.entidadesJPA.feriado.Feriado;
 import br.org.coletivoJava.fw.projetos.fw.api.model.usuariosb.CPUsuarioSB;
 import com.super_bits.modulos.SBAcessosModel.controller.FabModulosSistemaSB;
 import com.super_bits.modulos.SBAcessosModel.controller.InfoModulosSistemaSB;
@@ -64,6 +65,23 @@ public enum FabAcaoAdminAgenda implements ComoFabricaDeAcoesPersistencia {
     @InfoTipoAcaoFormulario(entidade = UsuarioSB.class, estadoFormulario = FabEstadoFormulario.VISUALIZAR,
             campos = {"id", "nome", "email"}, valoresParametroEstatico = {CPUsuarioSB.grupo, "1"}
     )
-    COLABORADOR_COM_AGENDA_FRM_LISTAR;
+    COLABORADOR_COM_AGENDA_FRM_LISTAR,
+    @InfoTipoAcaoGestaoEntidade(nomeAcao = "Feriados", entidade = Feriado.class, icone = "fa fa-calendar-times")
+    FERIADO_MB_GESTAO,
+    @InfoTipoAcaoFormulario(nomeAcao = "Feriados", descricao = "Feriados gerais que tiram o dia da agenda de todos",
+            campos = {"id", "nome", "dataInicial", "dataFinal", "recorrente", "origem"})
+    FERIADO_FRM_LISTAR,
+    @InfoTipoAcaoFormulario(nomeAcao = "Novo feriado", estadoFormulario = FabEstadoFormulario.NOVO,
+            campos = {"nome", "dataInicial", "dataFinal", "recorrente"})
+    FERIADO_FRM_NOVO,
+    @InfoTipoAcaoFormulario(nomeAcao = "Editar feriado",
+            campos = {"nome", "dataInicial", "dataFinal", "recorrente", "origem"})
+    FERIADO_FRM_EDITAR,
+    @InfoTipoAcaoController(nomeAcao = "Salvar feriado", entidade = Feriado.class)
+    FERIADO_CTR_SALVAR_MERGE,
+    @InfoTipoAcaoController(nomeAcao = "Remover feriado", entidade = Feriado.class)
+    FERIADO_CTR_REMOVER,
+    @InfoTipoAcaoController(nomeAcao = "Importar feriados nacionais", entidade = Feriado.class)
+    FERIADO_CTR_IMPORTAR_NACIONAIS;
 
 }

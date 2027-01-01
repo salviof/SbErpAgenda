@@ -15,6 +15,7 @@ import com.super_bits.modulosSB.SBCore.modulos.Controller.anotacoes.InfoTipoAcao
 import com.super_bits.modulosSB.SBCore.modulos.Controller.anotacoes.InfoTipoAcaoFormulario;
 import com.super_bits.modulosSB.SBCore.modulos.Controller.anotacoes.InfoTipoAcaoGestaoEntidade;
 import br.org.carameloCode.erp.modulo.agenda.entidadesJPA.disponibilidade.DisponibilidadeAtdmtPublico;
+import br.org.carameloCode.erp.modulo.agenda.entidadesJPA.feriado.FolgaPessoal;
 import br.org.carameloCode.erp.modulo.agenda.entidadesJPA.escopoPesquisa.EscopoPesqHorarioPublicado;
 import br.org.carameloCode.erp.modulo.agenda.entidadesJPA.tipoAgendamentoPublico.TipoAgendamentoAtdmPresencial;
 import br.org.carameloCode.erp.modulo.agenda.entidadesJPA.tipoAgendamentoPublico.TipoAgendamentoAtdmPublico;
@@ -59,6 +60,21 @@ public enum FabAcaoAgendaMentoPublico implements ComoFabricaDeAcoesPersistencia 
     MINHA_DISPONIBILIDADE_FRM_NOVO,
     @InfoTipoAcaoController
     MINHA_DISPONIBILIDADE_CTR_SALVAR_MERGE,
+    @InfoTipoAcaoGestaoEntidade(entidade = FolgaPessoal.class, icone = "fa fa-umbrella-beach", nomeAcao = "Minhas folgas")
+    MINHA_FOLGA_MB_GESTAO,
+    @InfoTipoAcaoFormulario(nomeAcao = "Minhas folgas", descricao = "Folgas, férias e outros períodos em que você não atende",
+            campos = {"nome", "dataInicial", "dataFinal", "recorrente"})
+    MINHA_FOLGA_FRM_LISTAR,
+    @InfoTipoAcaoFormulario(nomeAcao = "Nova folga", estadoFormulario = FabEstadoFormulario.NOVO,
+            campos = {"nome", "dataInicial", "dataFinal", "recorrente"})
+    MINHA_FOLGA_FRM_NOVO,
+    @InfoTipoAcaoFormulario(nomeAcao = "Editar folga",
+            campos = {"nome", "dataInicial", "dataFinal", "recorrente"})
+    MINHA_FOLGA_FRM_EDITAR,
+    @InfoTipoAcaoController(nomeAcao = "Salvar folga", entidade = FolgaPessoal.class)
+    MINHA_FOLGA_CTR_SALVAR_MERGE,
+    @InfoTipoAcaoController(nomeAcao = "Remover folga", entidade = FolgaPessoal.class)
+    MINHA_FOLGA_CTR_REMOVER,
     @InfoTipoAcaoGestaoEntidade(entidade = TipoAgendamentoAtdmPublico.class, icone = "fa fa-ticket", nomeAcao = "Tipos de reservas")
     TIPO_RESERVA_MB,
     @InfoTipoAcaoFormulario(nomeAcao = "Novo tipo Remoto", campos = {"[separador: Apresentação da atividade]", "nome", "descricao", "icone",

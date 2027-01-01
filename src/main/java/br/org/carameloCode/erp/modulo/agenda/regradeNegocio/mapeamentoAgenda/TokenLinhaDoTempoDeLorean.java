@@ -361,8 +361,22 @@ public class TokenLinhaDoTempoDeLorean {
         if (fimDisponibilidade.compareTo(momentoAtualDia) < 0) {
             return false;
         }
+        // feriado geral ou folga do atendente: a disponibilidade não vale no dia, a menos que ignore feriados
+        if (!pDisponibilidade.isIgnorarFeriados() && MapaFeriados.isFeriado(momentoAtualDia, getAtendenteDoEscopo())) {
+            return false;
+        }
 
         return true;
+    }
+
+    /**
+     * O construtor garante um único atendente no escopo.
+     */
+    private UsuarioSB getAtendenteDoEscopo() {
+        if (escopo.getAtendentes() == null || escopo.getAtendentes().isEmpty()) {
+            return null;
+        }
+        return escopo.getAtendentes().get(0);
     }
 
     public Date getUltimaDataAnalizada() {
