@@ -115,6 +115,14 @@ public abstract class UtilSBAgendaHorariosDisponiveis {
                 }
                 return false;
             }
+            // mesma regra de feriado do TokenLinhaDoTempoDeLorean, para a validação não aceitar o que a varredura pulou
+            if (!pDisponibilidade.isIgnorarFeriados()
+                    && MapaFeriados.isFeriado(inicio.toInstant().atZone(ZoneId.of("America/Sao_Paulo")).toLocalDate(), pHorario.getUsuarioResponsavel())) {
+                if (!SBCore.isEmModoProducao()) {
+                    System.out.println("Negado por feriado");
+                }
+                return false;
+            }
             LocalTime inicioHorarioReserva = inicio
                     .toInstant()
                     .atZone(ZoneId.of("America/Sao_Paulo")
